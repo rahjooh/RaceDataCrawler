@@ -1,0 +1,28 @@
+# HRNZ Race Data Crawler Dependencies
+# Python 3.10+
+
+# Firecrawl for web scraping
+firecrawl-py>=1.0.0
+
+# Database
+psycopg2-binary>=2.9.9
+
+# Environment management
+python-dotenv>=1.0.0
+
+# Date handling
+python-dateutil>=2.8.2
+
+# Logging and utilities
+structlog>=24.1.0
+
+# HTTP requests (fallback/utilities)
+requests>=2.31.0
+
+# HTML parsing (for extracting data from markdown)
+beautifulsoup4>=4.12.0
+lxml>=5.1.0
+
+# Type hints
+typing-extensions>=4.9.0
+

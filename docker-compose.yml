@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres
+    environment:
+      POSTGRES_USER: hadi
+      POSTGRES_PASSWORD: hadi
+      POSTGRES_DB: racedatacrawler
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hadi -d racedatacrawler"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - racedatacrawler_network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  racedatacrawler_network:
+    driver: bridge
